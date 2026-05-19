@@ -1,7 +1,6 @@
 {
-  "name": "@xolyd/dataverse-dev-client",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@hspotted/dataverse-dev-client",
+  "version": "1.0.0",
   "description": "Development-only Dataverse Web API client for local React/Vite apps using MSAL Browser delegated authentication. Do not bundle into production.",
   "type": "module",
   "exports": {
@@ -9,6 +8,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
+  },
+  "author": {
+    "name": "Henrique Fernandes",
+    "email": "hspotted@gmail.com"
   },
   "types": "./dist/index.d.ts",
   "files": [
