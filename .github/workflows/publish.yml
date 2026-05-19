@@ -1,17 +1,17 @@
 name: Publish
 
 # Manual trigger — publishes the current version on the default branch to
-# both npmjs.com (with OIDC provenance) and GitHub Packages.
+# both npmjs.com (with provenance) and GitHub Packages.
 #
 # Prerequisites:
-#   npm:            configure Trusted Publishing (OIDC) at https://www.npmjs.com
+#   npm:            add NPM_TOKEN secret (Automation token from npmjs.com)
 #   GitHub Packages: no extra setup — GITHUB_TOKEN is used automatically
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write # required for npm OIDC provenance
+  id-token: write # required for npm provenance attestation
   packages: write # required for GitHub Packages
 
 jobs:
@@ -47,10 +47,12 @@ jobs:
           node-version: "20"
           registry-url: "https://registry.npmjs.org"
 
-      - name: Publish to npm (OIDC provenance)
+      - name: Publish to npm (with provenance)
         run: npm publish --provenance --access public
-        # NODE_AUTH_TOKEN must NOT be set for OIDC — the token is obtained
-        # automatically from the id-token permission above.
+        env:
+          # NPM_TOKEN: Automation token from npmjs.com → User settings → Access Tokens
+          # Add it as a repository secret at Settings → Secrets → Actions
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # ── GitHub Packages ──────────────────────────────────────────────────────
       - name: Configure registry → GitHub Packages
