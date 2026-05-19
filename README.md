@@ -1,4 +1,4 @@
-# @hspotted/dataverse-dev-client
+# @xolyd/dataverse-dev-client
 
 > ⚠️ **DEVELOPMENT-ONLY PACKAGE**
 >
@@ -48,7 +48,7 @@ When developing a React/Vite SPA that runs inside Dynamics 365, you need to test
 Install as a **devDependency**:
 
 ```sh
-npm install --save-dev @hspotted/dataverse-dev-client
+npm install --save-dev @xolyd/dataverse-dev-client
 ```
 
 ---
@@ -95,7 +95,7 @@ export async function createLocalDataverseServices() {
     throw new Error('Local Dataverse services can only be created in development mode.')
   }
 
-  const { createDataverseDevClient } = await import('@hspotted/dataverse-dev-client')
+  const { createDataverseDevClient } = await import('@xolyd/dataverse-dev-client')
 
   return createDataverseDevClient({
     dataverseUrl: import.meta.env.VITE_DATAVERSE_URL,
@@ -108,7 +108,7 @@ export async function createLocalDataverseServices() {
 
 ```ts
 // ❌ Forbidden — static import will always be bundled
-import { createDataverseDevClient } from '@hspotted/dataverse-dev-client'
+import { createDataverseDevClient } from '@xolyd/dataverse-dev-client'
 ```
 
 ---
@@ -116,7 +116,7 @@ import { createDataverseDevClient } from '@hspotted/dataverse-dev-client'
 ## Repository Usage
 
 ```ts
-import type { DataverseEntityDescriptor } from '@hspotted/dataverse-dev-client'
+import type { DataverseEntityDescriptor } from '@xolyd/dataverse-dev-client'
 
 type Account = { accountid: string; name: string; emailaddress1?: string }
 

@@ -1,4 +1,4 @@
-# Production Bundle Safety — @hspotted/dataverse-dev-client
+# Production Bundle Safety — @xolyd/dataverse-dev-client
 
 ## Why This Package Is Dev-Only
 
@@ -25,7 +25,7 @@ export async function createLocalDataverseServices() {
     throw new Error('Local Dataverse services can only be created in development mode.')
   }
 
-  const { createDataverseDevClient } = await import('@hspotted/dataverse-dev-client')
+  const { createDataverseDevClient } = await import('@xolyd/dataverse-dev-client')
 
   return createDataverseDevClient({
     dataverseUrl: import.meta.env.VITE_DATAVERSE_URL,
@@ -44,7 +44,7 @@ Vite removes dead code guarded by `import.meta.env.DEV` in production builds (it
 
 ```ts
 // ❌ NEVER do this in production-safe modules
-import { createDataverseDevClient } from '@hspotted/dataverse-dev-client'
+import { createDataverseDevClient } from '@xolyd/dataverse-dev-client'
 ```
 
 Static imports are always included in the bundle, regardless of runtime conditions.

@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug in @hspotted/dataverse-dev-client
+description: Report a bug in @xolyd/dataverse-dev-client
 title: '[Bug]: '
 labels: ['bug']
 assignees: []
@@ -22,7 +22,7 @@ body:
     id: package-version
     attributes:
       label: Package Version
-      description: The version of @hspotted/dataverse-dev-client you are using
+      description: The version of @xolyd/dataverse-dev-client you are using
       placeholder: 'e.g. 1.2.3'
     validations:
       required: true

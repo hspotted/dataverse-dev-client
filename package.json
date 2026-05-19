@@ -1,5 +1,5 @@
 {
-  "name": "@hspotted/dataverse-dev-client",
+  "name": "@xolyd/dataverse-dev-client",
   "version": "0.1.0",
   "private": true,
   "description": "Development-only Dataverse Web API client for local React/Vite apps using MSAL Browser delegated authentication. Do not bundle into production.",

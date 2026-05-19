@@ -1,4 +1,4 @@
-# Publishing Guide — @hspotted/dataverse-dev-client
+# Publishing Guide — @xolyd/dataverse-dev-client
 
 ## Before You Publish
 

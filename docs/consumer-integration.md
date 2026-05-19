@@ -1,11 +1,11 @@
-# Consumer Integration Guide — @hspotted/dataverse-dev-client
+# Consumer Integration Guide — @xolyd/dataverse-dev-client
 
 ## Installing
 
 Install as a **devDependency**:
 
 ```sh
-npm install --save-dev @hspotted/dataverse-dev-client
+npm install --save-dev @xolyd/dataverse-dev-client
 ```
 
 > This package must never be added as a regular `dependency`. It must never be bundled into production.
@@ -69,7 +69,7 @@ export async function createLocalDataverseServices() {
     throw new Error('Local Dataverse services can only be created in development mode.')
   }
 
-  const { createDataverseDevClient } = await import('@hspotted/dataverse-dev-client')
+  const { createDataverseDevClient } = await import('@xolyd/dataverse-dev-client')
 
   const client = createDataverseDevClient({
     dataverseUrl: import.meta.env.VITE_DATAVERSE_URL,
@@ -130,7 +130,7 @@ const services = await createServices()
 Define descriptors alongside your entity types:
 
 ```ts
-import type { DataverseEntityDescriptor } from '@hspotted/dataverse-dev-client'
+import type { DataverseEntityDescriptor } from '@xolyd/dataverse-dev-client'
 
 export type Account = {
   accountid: string

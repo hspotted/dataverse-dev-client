@@ -1,4 +1,4 @@
-# Contributing to @hspotted/dataverse-dev-client
+# Contributing to @xolyd/dataverse-dev-client
 
 Thank you for your interest in contributing! This document describes how to get involved.
 

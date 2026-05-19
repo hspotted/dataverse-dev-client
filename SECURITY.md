@@ -8,7 +8,7 @@
 
 ## ⚠️ Development-Only Package
 
-**`@hspotted/dataverse-dev-client` is a development-only package.**
+**`@xolyd/dataverse-dev-client` is a development-only package.**
 
 It must never be statically imported from production-safe application code and must never be bundled into customer production builds.
 

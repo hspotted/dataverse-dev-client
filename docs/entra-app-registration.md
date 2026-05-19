@@ -1,4 +1,4 @@
-# Entra ID App Registration — @hspotted/dataverse-dev-client
+# Entra ID App Registration — @xolyd/dataverse-dev-client
 
 ## Overview
 

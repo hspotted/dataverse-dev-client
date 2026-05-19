@@ -1,4 +1,4 @@
-# Security Checklist — @hspotted/dataverse-dev-client
+# Security Checklist — @xolyd/dataverse-dev-client
 
 Use this checklist when reviewing changes, preparing a release, or onboarding a new consumer project.
 

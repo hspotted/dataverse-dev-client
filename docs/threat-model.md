@@ -1,8 +1,8 @@
-# Threat Model — @hspotted/dataverse-dev-client
+# Threat Model — @xolyd/dataverse-dev-client
 
 ## Purpose
 
-This document describes the security-relevant assets, trust boundaries, threats, and mitigations for the `@hspotted/dataverse-dev-client` package.
+This document describes the security-relevant assets, trust boundaries, threats, and mitigations for the `@xolyd/dataverse-dev-client` package.
 
 ---
 
