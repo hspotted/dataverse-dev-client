@@ -1,0 +1,60 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: 'Target registry'
+        required: true
+        default: 'npm'
+        type: choice
+        options:
+          - npm
+          - github
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish to ${{ inputs.registry }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (npm)
+        if: inputs.registry == 'npm'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - name: Setup Node.js (GitHub Packages)
+        if: inputs.registry == 'github'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify
+        run: npm run verify
+
+      - name: Publish to npm (with provenance)
+        if: inputs.registry == 'npm'
+        run: npm publish --provenance --access public
+        # No NPM_TOKEN needed when using npm Trusted Publishing (OIDC).
+        # Configure Trusted Publisher at https://www.npmjs.com before using this workflow.
+
+      - name: Publish to GitHub Packages
+        if: inputs.registry == 'github'
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

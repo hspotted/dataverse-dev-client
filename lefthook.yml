@@ -1,0 +1,15 @@
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{ts,tsx,js,json,yml,yaml}"
+      run: npx biome check --write {staged_files} && git add {staged_files}
+    eslint:
+      glob: "*.{ts,tsx}"
+      run: npx eslint --fix {staged_files} && git add {staged_files}
+
+commit-msg:
+  commands:
+    commitlint:
+      run: npx commitlint --edit {1}
+
