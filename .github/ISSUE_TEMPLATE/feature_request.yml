@@ -1,7 +1,7 @@
 name: Feature Request
-description: Suggest a new feature or improvement for @xolyd/dataverse-dev-client
-title: '[Feature]: '
-labels: ['enhancement']
+description: Suggest a new feature or improvement for @hspotted/dataverse-dev-client
+title: "[Feature]: "
+labels: ["enhancement"]
 assignees: []
 body:
   - type: markdown

@@ -4,11 +4,11 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 0.1.x   | ✅ Yes    |
+| 0.1.x   | ✅ Yes     |
 
 ## ⚠️ Development-Only Package
 
-**`@xolyd/dataverse-dev-client` is a development-only package.**
+**`@hspotted/dataverse-dev-client` is a development-only package.**
 
 It must never be statically imported from production-safe application code and must never be bundled into customer production builds.
 

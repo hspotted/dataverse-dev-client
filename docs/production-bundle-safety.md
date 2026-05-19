@@ -1,4 +1,4 @@
-# Production Bundle Safety — @xolyd/dataverse-dev-client
+# Production Bundle Safety — @hspotted/dataverse-dev-client
 
 ## Why This Package Is Dev-Only
 
@@ -22,17 +22,20 @@ Always use a **dynamic import guarded by `import.meta.env.DEV`**:
 // src/services/createDataverseServices.ts
 export async function createLocalDataverseServices() {
   if (!import.meta.env.DEV) {
-    throw new Error('Local Dataverse services can only be created in development mode.')
+    throw new Error(
+      "Local Dataverse services can only be created in development mode.",
+    );
   }
 
-  const { createDataverseDevClient } = await import('@xolyd/dataverse-dev-client')
+  const { createDataverseDevClient } =
+    await import("@hspotted/dataverse-dev-client");
 
   return createDataverseDevClient({
     dataverseUrl: import.meta.env.VITE_DATAVERSE_URL,
     tenantId: import.meta.env.VITE_TENANT_ID,
     clientId: import.meta.env.VITE_CLIENT_ID,
-    redirectUri: import.meta.env.VITE_REDIRECT_URI
-  })
+    redirectUri: import.meta.env.VITE_REDIRECT_URI,
+  });
 }
 ```
 
@@ -44,7 +47,7 @@ Vite removes dead code guarded by `import.meta.env.DEV` in production builds (it
 
 ```ts
 // ❌ NEVER do this in production-safe modules
-import { createDataverseDevClient } from '@xolyd/dataverse-dev-client'
+import { createDataverseDevClient } from "@hspotted/dataverse-dev-client";
 ```
 
 Static imports are always included in the bundle, regardless of runtime conditions.
@@ -57,23 +60,25 @@ Use separate modes to activate different service implementations:
 
 ```ts
 // src/services/index.ts
-import type { AppServices } from './AppServices.js'
+import type { AppServices } from "./AppServices.js";
 
 export async function createServices(): Promise<AppServices> {
-  const runtime = import.meta.env.VITE_APP_RUNTIME
+  const runtime = import.meta.env.VITE_APP_RUNTIME;
 
-  if (import.meta.env.DEV && runtime === 'dataverse') {
-    const { createLocalDataverseServices } = await import('./createLocalDataverseServices.js')
-    return createLocalDataverseServices()
+  if (import.meta.env.DEV && runtime === "dataverse") {
+    const { createLocalDataverseServices } =
+      await import("./createLocalDataverseServices.js");
+    return createLocalDataverseServices();
   }
 
-  if (runtime === 'dynamics') {
-    const { createDynamicsServices } = await import('./createDynamicsServices.js')
-    return createDynamicsServices()
+  if (runtime === "dynamics") {
+    const { createDynamicsServices } =
+      await import("./createDynamicsServices.js");
+    return createDynamicsServices();
   }
 
-  const { createMockServices } = await import('./createMockServices.js')
-  return createMockServices()
+  const { createMockServices } = await import("./createMockServices.js");
+  return createMockServices();
 }
 ```
 
@@ -85,19 +90,19 @@ Alternatively, use a Vite alias to swap the service module entirely per mode:
 
 ```ts
 // vite.config.ts
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv } from "vite";
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd())
+  const env = loadEnv(mode, process.cwd());
   return {
     resolve: {
       alias:
-        mode === 'dataverse' ?
-          { '@app/services': '/src/services/dataverseServices.ts' }
-        : { '@app/services': '/src/services/mockServices.ts' }
-    }
-  }
-})
+        mode === "dataverse"
+          ? { "@app/services": "/src/services/dataverseServices.ts" }
+          : { "@app/services": "/src/services/mockServices.ts" },
+    },
+  };
+});
 ```
 
 ---

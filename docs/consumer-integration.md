@@ -1,11 +1,11 @@
-# Consumer Integration Guide — @xolyd/dataverse-dev-client
+# Consumer Integration Guide — @hspotted/dataverse-dev-client
 
 ## Installing
 
 Install as a **devDependency**:
 
 ```sh
-npm install --save-dev @xolyd/dataverse-dev-client
+npm install --save-dev @hspotted/dataverse-dev-client
 ```
 
 > This package must never be added as a regular `dependency`. It must never be bundled into production.
@@ -55,8 +55,8 @@ Define an interface that all runtime implementations satisfy:
 ```ts
 // src/services/AppServices.ts
 export interface AppServices {
-  accounts: AccountService
-  contacts: ContactService
+  accounts: AccountService;
+  contacts: ContactService;
 }
 ```
 
@@ -66,22 +66,25 @@ Implement per runtime:
 // src/services/createLocalDataverseServices.ts
 export async function createLocalDataverseServices() {
   if (!import.meta.env.DEV) {
-    throw new Error('Local Dataverse services can only be created in development mode.')
+    throw new Error(
+      "Local Dataverse services can only be created in development mode.",
+    );
   }
 
-  const { createDataverseDevClient } = await import('@xolyd/dataverse-dev-client')
+  const { createDataverseDevClient } =
+    await import("@hspotted/dataverse-dev-client");
 
   const client = createDataverseDevClient({
     dataverseUrl: import.meta.env.VITE_DATAVERSE_URL,
     tenantId: import.meta.env.VITE_TENANT_ID,
     clientId: import.meta.env.VITE_CLIENT_ID,
-    redirectUri: import.meta.env.VITE_REDIRECT_URI
-  })
+    redirectUri: import.meta.env.VITE_REDIRECT_URI,
+  });
 
   return {
     accounts: new AccountService(client.repository),
-    contacts: new ContactService(client.repository)
-  }
+    contacts: new ContactService(client.repository),
+  };
 }
 ```
 
@@ -91,23 +94,25 @@ export async function createLocalDataverseServices() {
 
 ```ts
 // src/services/index.ts
-import type { AppServices } from './AppServices.js'
+import type { AppServices } from "./AppServices.js";
 
 export async function createServices(): Promise<AppServices> {
-  const runtime = import.meta.env.VITE_APP_RUNTIME
+  const runtime = import.meta.env.VITE_APP_RUNTIME;
 
-  if (import.meta.env.DEV && runtime === 'dataverse') {
-    const { createLocalDataverseServices } = await import('./createLocalDataverseServices.js')
-    return createLocalDataverseServices()
+  if (import.meta.env.DEV && runtime === "dataverse") {
+    const { createLocalDataverseServices } =
+      await import("./createLocalDataverseServices.js");
+    return createLocalDataverseServices();
   }
 
-  if (runtime === 'dynamics') {
-    const { createDynamicsServices } = await import('./createDynamicsServices.js')
-    return createDynamicsServices()
+  if (runtime === "dynamics") {
+    const { createDynamicsServices } =
+      await import("./createDynamicsServices.js");
+    return createDynamicsServices();
   }
 
-  const { createMockServices } = await import('./createMockServices.js')
-  return createMockServices()
+  const { createMockServices } = await import("./createMockServices.js");
+  return createMockServices();
 }
 ```
 
@@ -117,9 +122,9 @@ export async function createServices(): Promise<AppServices> {
 
 ```ts
 // src/main.ts
-import { createServices } from './services/index.js'
+import { createServices } from "./services/index.js";
 
-const services = await createServices()
+const services = await createServices();
 // pass services to your app...
 ```
 
@@ -130,30 +135,30 @@ const services = await createServices()
 Define descriptors alongside your entity types:
 
 ```ts
-import type { DataverseEntityDescriptor } from '@xolyd/dataverse-dev-client'
+import type { DataverseEntityDescriptor } from "@hspotted/dataverse-dev-client";
 
 export type Account = {
-  accountid: string
-  name: string
-  emailaddress1?: string
-}
+  accountid: string;
+  name: string;
+  emailaddress1?: string;
+};
 
 export const AccountDescriptor: DataverseEntityDescriptor<Account> = {
-  logicalName: 'account',
-  entitySetName: 'accounts',
-  primaryIdAttribute: 'accountid',
-  primaryNameAttribute: 'name'
-}
+  logicalName: "account",
+  entitySetName: "accounts",
+  primaryIdAttribute: "accountid",
+  primaryNameAttribute: "name",
+};
 ```
 
 Usage:
 
 ```ts
 const accounts = await client.repository.retrieveMultiple(AccountDescriptor, {
-  select: ['accountid', 'name'],
-  filter: 'statecode eq 0',
-  top: 50
-})
+  select: ["accountid", "name"],
+  filter: "statecode eq 0",
+  top: 50,
+});
 ```
 
 ---
@@ -161,9 +166,9 @@ const accounts = await client.repository.retrieveMultiple(AccountDescriptor, {
 ## Running Diagnostics
 
 ```ts
-const result = await client.diagnostics.whoAmI()
-console.log('Signed in as user:', result.UserId)
+const result = await client.diagnostics.whoAmI();
+console.log("Signed in as user:", result.UserId);
 
-const ok = await client.diagnostics.testConnection()
-console.log('Connection ok:', ok)
+const ok = await client.diagnostics.testConnection();
+console.log("Connection ok:", ok);
 ```

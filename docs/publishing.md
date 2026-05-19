@@ -1,4 +1,4 @@
-# Publishing Guide — @xolyd/dataverse-dev-client
+# Publishing Guide — @hspotted/dataverse-dev-client
 
 ## Before You Publish
 
@@ -51,7 +51,7 @@ This runs: `typecheck → biome check → lint → test → build → npm pack -
 }
 ```
 
-For a scoped package (`@xolyd/...`), `"access": "public"` is required to publish it as a free OSS package. Omitting it (or setting `"restricted"`) would require a paid npm organization subscription.
+For a scoped package (`@hspotted/...`), `"access": "public"` is required to publish it as a free OSS package. Omitting it (or setting `"restricted"`) would require a paid npm organization subscription.
 
 ### Publish securely
 
@@ -75,7 +75,7 @@ This avoids storing `NPM_TOKEN` secrets entirely.
 
 - Enable 2FA on all maintainer accounts.
 - Use npm Teams to control package access.
-- Audit package access: `npm access list packages @xolyd`.
+- Audit package access: `npm access list packages @hspotted`.
 
 ---
 
@@ -102,7 +102,7 @@ npm publish
 Consumers must add to their project's `.npmrc`:
 
 ```
-@xolyd:registry=https://npm.pkg.github.com
+@hspotted:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 

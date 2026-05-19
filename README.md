@@ -1,4 +1,4 @@
-# @xolyd/dataverse-dev-client
+# @hspotted/dataverse-dev-client
 
 > ⚠️ **DEVELOPMENT-ONLY PACKAGE**
 >
@@ -38,7 +38,7 @@ When developing a React/Vite SPA that runs inside Dynamics 365, you need to test
 | Mode                         | Implementation         |
 | ---------------------------- | ---------------------- |
 | `local + mocks`              | Your own mock services |
-| `local + Dataverse real`     | ✅ This package        |
+| `local + Dataverse real`     | ✅ This package         |
 | `production inside Dynamics` | `Xrm.WebApi`           |
 
 ---
@@ -48,7 +48,7 @@ When developing a React/Vite SPA that runs inside Dynamics 365, you need to test
 Install as a **devDependency**:
 
 ```sh
-npm install --save-dev @xolyd/dataverse-dev-client
+npm install --save-dev @hspotted/dataverse-dev-client
 ```
 
 ---
@@ -92,23 +92,26 @@ VITE_APP_RUNTIME=dynamics
 // ✅ Correct — dynamic import guarded by DEV check
 export async function createLocalDataverseServices() {
   if (!import.meta.env.DEV) {
-    throw new Error('Local Dataverse services can only be created in development mode.')
+    throw new Error(
+      "Local Dataverse services can only be created in development mode.",
+    );
   }
 
-  const { createDataverseDevClient } = await import('@xolyd/dataverse-dev-client')
+  const { createDataverseDevClient } =
+    await import("@hspotted/dataverse-dev-client");
 
   return createDataverseDevClient({
     dataverseUrl: import.meta.env.VITE_DATAVERSE_URL,
     tenantId: import.meta.env.VITE_TENANT_ID,
     clientId: import.meta.env.VITE_CLIENT_ID,
-    redirectUri: import.meta.env.VITE_REDIRECT_URI
-  })
+    redirectUri: import.meta.env.VITE_REDIRECT_URI,
+  });
 }
 ```
 
 ```ts
 // ❌ Forbidden — static import will always be bundled
-import { createDataverseDevClient } from '@xolyd/dataverse-dev-client'
+import { createDataverseDevClient } from "@hspotted/dataverse-dev-client";
 ```
 
 ---
@@ -116,37 +119,39 @@ import { createDataverseDevClient } from '@xolyd/dataverse-dev-client'
 ## Repository Usage
 
 ```ts
-import type { DataverseEntityDescriptor } from '@xolyd/dataverse-dev-client'
+import type { DataverseEntityDescriptor } from "@hspotted/dataverse-dev-client";
 
-type Account = { accountid: string; name: string; emailaddress1?: string }
+type Account = { accountid: string; name: string; emailaddress1?: string };
 
 const AccountDescriptor: DataverseEntityDescriptor<Account> = {
-  logicalName: 'account',
-  entitySetName: 'accounts',
-  primaryIdAttribute: 'accountid',
-  primaryNameAttribute: 'name'
-}
+  logicalName: "account",
+  entitySetName: "accounts",
+  primaryIdAttribute: "accountid",
+  primaryNameAttribute: "name",
+};
 
 // Retrieve a single record
 const account = await client.repository.retrieve(AccountDescriptor, id, {
-  select: ['accountid', 'name']
-})
+  select: ["accountid", "name"],
+});
 
 // Retrieve multiple records
 const accounts = await client.repository.retrieveMultiple(AccountDescriptor, {
-  select: ['accountid', 'name'],
-  filter: 'statecode eq 0',
-  top: 50
-})
+  select: ["accountid", "name"],
+  filter: "statecode eq 0",
+  top: 50,
+});
 
 // Create a record
-await client.repository.create(AccountDescriptor, { name: 'Contoso' })
+await client.repository.create(AccountDescriptor, { name: "Contoso" });
 
 // Update a record
-await client.repository.update(AccountDescriptor, id, { name: 'Contoso Updated' })
+await client.repository.update(AccountDescriptor, id, {
+  name: "Contoso Updated",
+});
 
 // Delete a record
-await client.repository.delete(AccountDescriptor, id)
+await client.repository.delete(AccountDescriptor, id);
 ```
 
 ---
@@ -155,18 +160,25 @@ await client.repository.delete(AccountDescriptor, id)
 
 ```ts
 // Unbound action
-await client.operations.executeUnboundAction('my_CustomAction', { Key: 'value' })
+await client.operations.executeUnboundAction("my_CustomAction", {
+  Key: "value",
+});
 
 // Bound action
-await client.operations.executeBoundAction('accounts', accountId, 'SendEmail')
+await client.operations.executeBoundAction("accounts", accountId, "SendEmail");
 
 // Unbound function
-const result = await client.operations.executeUnboundFunction('WhoAmI')
+const result = await client.operations.executeUnboundFunction("WhoAmI");
 
 // Bound function with parameters
-await client.operations.executeBoundFunction('accounts', accountId, 'CalculateRollupField', {
-  FieldName: 'revenue'
-})
+await client.operations.executeBoundFunction(
+  "accounts",
+  accountId,
+  "CalculateRollupField",
+  {
+    FieldName: "revenue",
+  },
+);
 ```
 
 ---
@@ -175,14 +187,14 @@ await client.operations.executeBoundFunction('accounts', accountId, 'CalculateRo
 
 ```ts
 // Single entity definition
-const definition = await client.metadata.getEntityDefinition('account')
-console.log(definition.EntitySetName) // "accounts"
+const definition = await client.metadata.getEntityDefinition("account");
+console.log(definition.EntitySetName); // "accounts"
 
 // All entity definitions
-const all = await client.metadata.getEntityDefinitions()
+const all = await client.metadata.getEntityDefinitions();
 
 // Attributes
-const attrs = await client.metadata.getAttributes('account')
+const attrs = await client.metadata.getAttributes("account");
 ```
 
 ---
@@ -190,11 +202,11 @@ const attrs = await client.metadata.getAttributes('account')
 ## Diagnostics
 
 ```ts
-const who = await client.diagnostics.whoAmI()
-console.log('User ID:', who.UserId)
+const who = await client.diagnostics.whoAmI();
+console.log("User ID:", who.UserId);
 
-const ok = await client.diagnostics.testConnection()
-if (!ok) console.warn('Could not connect to Dataverse.')
+const ok = await client.diagnostics.testConnection();
+if (!ok) console.warn("Could not connect to Dataverse.");
 ```
 
 ---

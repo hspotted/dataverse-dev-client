@@ -1,4 +1,4 @@
-# Contributing to @xolyd/dataverse-dev-client
+# Contributing to @hspotted/dataverse-dev-client
 
 Thank you for your interest in contributing! This document describes how to get involved.
 
@@ -46,17 +46,17 @@ This runs typecheck → Biome check → ESLint → tests → build → pack dry-
 
 ## Development Workflow
 
-| Command | Description |
-|---|---|
-| `npm run build` | Compile to `dist/` with tsup |
-| `npm run typecheck` | TypeScript type-checking (no emit) |
-| `npm run check` | Biome: format + lint check |
-| `npm run check:fix` | Biome: auto-fix format + lint issues |
-| `npm run lint` | ESLint type-aware rules (requires tsc) |
-| `npm run lint:fix` | Auto-fix ESLint issues |
-| `npm test` | Run tests with Vitest |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run verify` | Full pre-publish verification |
+| Command              | Description                            |
+| -------------------- | -------------------------------------- |
+| `npm run build`      | Compile to `dist/` with tsup           |
+| `npm run typecheck`  | TypeScript type-checking (no emit)     |
+| `npm run check`      | Biome: format + lint check             |
+| `npm run check:fix`  | Biome: auto-fix format + lint issues   |
+| `npm run lint`       | ESLint type-aware rules (requires tsc) |
+| `npm run lint:fix`   | Auto-fix ESLint issues                 |
+| `npm test`           | Run tests with Vitest                  |
+| `npm run test:watch` | Run tests in watch mode                |
+| `npm run verify`     | Full pre-publish verification          |
 
 ### Tooling
 
@@ -88,18 +88,18 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 
 ### Types
 
-| Type | When to use |
-|---|---|
-| `feat` | A new feature |
-| `fix` | A bug fix |
-| `docs` | Documentation changes only |
-| `style` | Formatting, missing semicolons, etc. (no logic change) |
-| `refactor` | Code change that is neither a fix nor a feature |
-| `perf` | Performance improvement |
-| `test` | Adding or fixing tests |
-| `build` | Changes to build system or dependencies |
-| `ci` | Changes to CI/CD configuration |
-| `chore` | Maintenance tasks |
+| Type       | When to use                                            |
+| ---------- | ------------------------------------------------------ |
+| `feat`     | A new feature                                          |
+| `fix`      | A bug fix                                              |
+| `docs`     | Documentation changes only                             |
+| `style`    | Formatting, missing semicolons, etc. (no logic change) |
+| `refactor` | Code change that is neither a fix nor a feature        |
+| `perf`     | Performance improvement                                |
+| `test`     | Adding or fixing tests                                 |
+| `build`    | Changes to build system or dependencies                |
+| `ci`       | Changes to CI/CD configuration                         |
+| `chore`    | Maintenance tasks                                      |
 
 ### Examples
 

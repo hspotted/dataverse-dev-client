@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial release of `@xolyd/dataverse-dev-client`.
+- Initial release of `@hspotted/dataverse-dev-client`.
 - `MsalDataverseAuthProvider` using MSAL Browser delegated authentication.
 - `DataverseWebApiClient` with full OData header support.
 - `DataverseRepository` with CRUD and paging operations.
